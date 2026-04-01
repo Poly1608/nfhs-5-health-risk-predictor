@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: nfhs-health-predictor
+    env: python
+    buildCommand: pip install -r requirements.txt && python train.py
+    startCommand: gunicorn app:app --workers 2 --bind 0.0.0.0:$PORT --timeout 120
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
